@@ -100,6 +100,11 @@ static PyObject* ccdToQ(PyObject *self, PyObject *args, PyObject *kwargs){
     return NULL;
   }
 
+  if((long long)ccd.xSize * ccd.ySize > INT_MAX){
+    PyErr_SetString(PyExc_ValueError, "ccd_size is too large");
+    return NULL;
+  }
+
   ccd.size = ccd.xSize * ccd.ySize;
 
   angles = (PyArrayObject*)PyArray_FROMANY(_angles, NPY_DOUBLE, 2, 2, NPY_ARRAY_IN_ARRAY);
