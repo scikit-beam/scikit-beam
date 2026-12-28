@@ -504,7 +504,7 @@ def test_img_to_relative_xyi(random_seed=None):
     cx = np.random.rand() * nx
     cy = np.random.rand() * ny
     # generate the image
-    img = np.ones((nx, ny))
+    img = np.ones((ny, nx))
     # generate options for the x center to test edge conditions
     cx_lst = [0, cx, nx]
     # generate options for the y center to test edge conditions
@@ -535,6 +535,17 @@ def test_img_to_relative_xyi(random_seed=None):
             logger.error("sum(returned_i): {0}".format(sum(i)))
             logger.error("expected_x: {0}".format(expected_total_intensity))
             six.reraise(AssertionError, ae, sys.exc_info()[2])
+
+
+@pytest.mark.parametrize("shape", [(3, 5), (5, 3), (4, 4)])
+def test_img_to_relative_xyi_pixel_positions(shape):
+    # x runs along the columns and y along the rows, for any image shape
+    img = np.arange(np.prod(shape), dtype=float).reshape(shape)
+    cx, cy, dx, dy = 1.5, 0.5, 2.0, 3.0
+    x, y, i = core.img_to_relative_xyi(img, cx, cy, pixel_size_x=dx, pixel_size_y=dy)
+    rows, cols = np.unravel_index(i.astype(int), shape)
+    assert_array_almost_equal(x, dx * (cols - cx))
+    assert_array_almost_equal(y, dy * (rows - cy))
 
 
 def run_image_to_relative_xyi_repeatedly():
