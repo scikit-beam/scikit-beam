@@ -37,7 +37,12 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 from numpy.testing import assert_array_almost_equal, assert_raises
 
-from skbeam.core.spectroscopy import align_and_scale, integrate_ROI, integrate_ROI_spectrum
+from skbeam.core.spectroscopy import (
+    align_and_scale,
+    find_largest_peak,
+    integrate_ROI,
+    integrate_ROI_spectrum,
+)
 
 
 def synthetic_data(E, E0, sigma, alpha, k, beta):
@@ -81,6 +86,15 @@ def test_align_and_scale_smoketest():
         c_list.append(synthetic_data(E, j + j / 100, j / 10, 1000, 2 * np.pi * 6 / 50, 60))
     # call the function
     e_cor_list, c_cor_list = align_and_scale(e_list, c_list)
+
+
+def test_find_largest_peak_window():
+    # the window is truncated when the peak is close to the start or end of the data
+    x = np.linspace(0, 10, 101)
+    sigma = 0.3
+    for center in [0.5, 5, 9.5]:
+        y = 1000 * np.exp(-((x - center) ** 2) / (2 * sigma**2))
+        assert_array_almost_equal(find_largest_peak(x, y, window=15), (center, 1000, sigma))
 
 
 def test_integrate_ROI_errors():
