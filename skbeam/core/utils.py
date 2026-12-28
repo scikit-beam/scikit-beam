@@ -510,7 +510,7 @@ def img_to_relative_xyi(img, cx, cy, pixel_size_x=None, pixel_size_y=None):
 
     # Caswell's incredible terse rewrite
     x, y = np.meshgrid(
-        pixel_size_x * (np.arange(img.shape[0]) - cx), pixel_size_y * (np.arange(img.shape[1]) - cy)
+        pixel_size_x * (np.arange(img.shape[1]) - cx), pixel_size_y * (np.arange(img.shape[0]) - cy)
     )
 
     # return x, y and intensity as 1D arrays
