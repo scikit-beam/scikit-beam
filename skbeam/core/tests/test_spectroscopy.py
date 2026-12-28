@@ -37,12 +37,7 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 from numpy.testing import assert_array_almost_equal, assert_raises
 
-from skbeam.core.spectroscopy import (
-    align_and_scale,
-    find_largest_peak,
-    integrate_ROI,
-    integrate_ROI_spectrum,
-)
+from skbeam.core.spectroscopy import align_and_scale, find_largest_peak, integrate_ROI, integrate_ROI_spectrum
 
 
 def synthetic_data(E, E0, sigma, alpha, k, beta):
